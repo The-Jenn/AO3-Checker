@@ -1,0 +1,61 @@
+(function(){
+  /* ==========================================
+     ULTIMATE NO-LIMITS AO3 AI EXTENSION ENGINE
+     ==========================================IFY */
+  const config = [
+    // 1. CRITICAL CONTEXT BREAKS / DIALOGUE GLITCHES (<>)
+    { expr: /<>/g, style: 'background:#ff00ff!important;color:#fff!important;font-size:24px!important;font-weight:bold!important;padding:8px!important;border:3px solid #000!important;display:inline-block!important;margin:5px!important;', text: ' [ 🚨 CRITICAL DIALOGUE PLACEHOLDER ELEMENT (<>) ] ' },
+    { expr: /\[\s*(insert|write|your text here|author's note).*?\]/gi, style: 'background:#ff00ff!important;color:#fff!important;font-size:24px!important;font-weight:bold!important;padding:8px!important;border:3px solid #000!important;display:inline-block!important;margin:5px!important;', text: ' [ 🚨 UNPROCESSED AI INSTRUCTION BRACKET ] ' },
+    { expr: /\b(ai-generated|llm-output|chatgpt|claude|openai)\b/gi, style: 'background:#ff00ff!important;color:#fff!important;font-size:24px!important;font-weight:bold!important;padding:4px!important;', text: null },
+
+    // 2. CHATBOT INTRO/OUTRO FRAGMENTS
+    { expr: /here is a story/gi, style: 'background:#ffcc00!important;color:#000!important;font-size:1.4em!important;font-weight:bold!important;padding:2px!important;', text: null },
+    { expr: /as an ai/gi, style: 'background:#ffcc00!important;color:#000!important;font-size:1.4em!important;font-weight:bold!important;padding:2px!important;', text: null },
+    { expr: /certainly! here/gi, style: 'background:#ffcc00!important;color:#000!important;font-size:1.4em!important;font-weight:bold!important;padding:2px!important;', text: null },
+    { expr: /hope this helps/gi, style: 'background:#ffcc00!important;color:#000!important;font-size:1.4em!important;font-weight:bold!important;padding:2px!important;', text: null },
+
+    // 3. REPETITIVE LLM TRANSITIONS & FIXED PHRASES
+    { expr: /delve into the (depths|world|story)/gi, style: 'background:#ffcc00!important;color:#000!important;font-size:1.4em!important;font-weight:bold!important;padding:2px!important;', text: null },
+    { expr: /a stark reminder/gi, style: 'background:#ffcc00!important;color:#000!important;font-size:1.4em!important;font-weight:bold!important;padding:2px!important;', text: null },
+    { expr: /a testament to/gi, style: 'background:#ffcc00!important;color:#000!important;font-size:1.4em!important;font-weight:bold!important;padding:2px!important;', text: null },
+    { expr: /stark juxtaposition/gi, style: 'background:#ffcc00!important;color:#000!important;font-size:1.4em!important;font-weight:bold!important;padding:2px!important;', text: null },
+
+    // 4. THE MASTER NO-LIMITS BUZZWORD ARRAY
+    { expr: /\b(delve|tapestry|testament|beacon|reckoning|moreover|furthermore|intricate|multifaceted|vibrant|nascent|glimmer|unfurling|profound|solace|tenacity|plethora|myriad|paradigm|realm|landscape|commence|intertwined|symphony|dance|whisper|echoed|crescendo|pinnacle|labyrinth|kaleidoscope|shadowy|canvas|enigmatic|resilience|unwavering|symbiotic|captivate|shrouded|luminous|ethereal|juxtaposition|poignant|melancholy|indelible|architect|orchestrate|unravel|sanctuary|anchor|craving|entangled|haven|veritable|undulating|visceral|cacophony|bastion|sentinel|threshold|conduit|catalyst|crucible|tempest|chasm|equilibrium|amalgamation|whispered|breathed|murmured|transfixed|dissonance|resonance|evocative|fraught|perilous|notably|essentially|ultimately|consequently|indubitably|conversely|simultaneously|pertinent|imperative|paramount|pivotal|invaluable|reignite|embody|testimony|underscored|fostered)\b/gi, style: 'background:yellow!important;color:#000!important;font-size:1.3em!important;font-weight:bold!important;border:1px solid #ccaa00!important;', text: null }
+  ];
+
+  const skin = document.getElementById("workskin") || document.body;
+  const nodes = skin.querySelectorAll('p, blockquote, div.userstuff > *');
+  let matchCount = 0;
+
+  nodes.forEach(el => {
+    let html = el.innerHTML;
+    let mutated = false;
+    config.forEach(item => {
+      if (item.expr.test(html)) {
+        html = html.replace(item.expr, function(orig) {
+          matchCount++;
+          return '<span style="' + item.style + '">' + (item.text || orig) + '</span>';
+        });
+        mutated = true;
+      }
+    });
+    if (mutated) el.innerHTML = html;
+  });
+
+  // 5. EXTRACT EMBEDDED CLIPBOARD TAGS (CLAUDE/CHATGPT MARKUP)
+  const styles = skin.querySelectorAll('p, div, span');
+  let formatCount = 0;
+  styles.forEach(s => {
+    const inline = s.getAttribute('style') || '';
+    if (s.style.marginBottom || s.style.marginTop || inline.includes('margin') || inline.includes('white-space: pre') || inline.includes('--tw-') || inline.includes('font-family: Söhne') || inline.includes('font-family: Claude')) {
+      s.style.setProperty('outline', '4px dashed red', 'important');
+      s.style.setProperty('background-color', '#ffe6e6', 'important');
+      s.style.setProperty('font-size', '1.4em', 'important');
+      s.style.setProperty('padding', '10px', 'important');
+      formatCount++;
+    }
+  });
+
+  alert('SCAN FINISHED:\n\n🔥 AI Word/Dialogue Hits: ' + matchCount + '\n📋 Embedded Editor Artifacts: ' + formatCount);
+})();
